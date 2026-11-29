@@ -11,3 +11,6 @@ Note: the timer used to start counting down on appear/reset/mode-switch before t
 Note: the Stats sheet's "All" filter intentionally still reports one global `bestTapsPerSecond` across every mode, so Sprint's short duration dominates it — pre-existing behavior, left as-is on purpose. Picking a single mode in the filter shows that mode's own per-mode best taps/sec.
 
 Note: `GameLogic.urgency` thresholds now scale with the mode's `duration` so Sprint's 10s round doesn't show "warning" color for its entire length.
+
+Note: removed dead code from `GameLogic` — `startingTime` (unused, duplicated `GameMode.classic.duration`) and `summarize(rounds:)` (unused, superseded by `summarize(totals:)`).
+- `GameMode.subtitle` is unused and duplicates `duration` as a string ("30 seconds" etc) — either delete it or derive it as `"\(duration) seconds"`.

@@ -9,7 +9,6 @@
 import Foundation
 
 enum GameLogic {
-    static let startingTime = 30
     static let highScoreKey = "com.jojeco.SecondApp.highScore"
     /// Maximum number of rounds kept in the persisted history.
     static let historyLimit = 20
@@ -78,24 +77,6 @@ enum GameLogic {
             bestScore: 0,
             averageScore: 0,
             bestTapsPerSecond: 0
-        )
-    }
-
-    static func summarize(rounds: [RoundRecord]) -> StatsSummary {
-        if rounds.isEmpty {
-            return .zero
-        }
-        let roundsPlayed = rounds.count
-        let totalTaps = rounds.reduce(0) { $0 + $1.score }
-        let bestScore = rounds.map { $0.score }.max() ?? 0
-        let bestTapsPerSecond = rounds.map { $0.tapsPerSecond }.max() ?? 0
-        let averageScore = Double(totalTaps) / Double(roundsPlayed)
-        return StatsSummary(
-            roundsPlayed: roundsPlayed,
-            totalTaps: totalTaps,
-            bestScore: bestScore,
-            averageScore: averageScore,
-            bestTapsPerSecond: bestTapsPerSecond
         )
     }
 
