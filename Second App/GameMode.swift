@@ -37,17 +37,6 @@ enum GameMode: String, CaseIterable, Identifiable, Codable {
         }
     }
 
-    var subtitle: String {
-        switch self {
-        case .classic:
-            return "30 seconds"
-        case .sprint:
-            return "10 seconds"
-        case .marathon:
-            return "60 seconds"
-        }
-    }
-
     static func mode(forID id: String) -> GameMode? {
         return GameMode(rawValue: id)
     }

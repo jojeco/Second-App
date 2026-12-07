@@ -13,4 +13,4 @@ Note: the Stats sheet's "All" filter intentionally still reports one global `bes
 Note: `GameLogic.urgency` thresholds now scale with the mode's `duration` so Sprint's 10s round doesn't show "warning" color for its entire length.
 
 Note: removed dead code from `GameLogic` — `startingTime` (unused, duplicated `GameMode.classic.duration`) and `summarize(rounds:)` (unused, superseded by `summarize(totals:)`).
-- `GameMode.subtitle` is unused and duplicates `duration` as a string ("30 seconds" etc) — either delete it or derive it as `"\(duration) seconds"`.
+Note: removed unused `GameMode.subtitle` (duplicated `duration` as a hardcoded string; any future label can use `"\(duration) seconds"`).
