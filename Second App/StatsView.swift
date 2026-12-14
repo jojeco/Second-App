@@ -13,8 +13,10 @@ struct StatsView: View {
     let modeSummaries: [GameMode: GameLogic.StatsSummary]
     let rounds: [RoundRecord]
 
-    @State private var filter: GameMode? = nil
+    @AppStorage("com.jojeco.SecondApp.statsFilter") private var filterID: String = ""
     @Environment(\.dismiss) private var dismiss
+
+    private var filter: GameMode? { GameMode.mode(forID: filterID) }
 
     private var displayedSummary: GameLogic.StatsSummary {
         guard let filter = filter else { return summary }
@@ -35,7 +37,7 @@ struct StatsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("Filter", selection: $filter) {
+                Picker("Filter", selection: Binding(get: { filter }, set: { filterID = $0?.rawValue ?? "" })) {
                     Text("All").tag(GameMode?.none)
                     ForEach(GameMode.allCases) { mode in
                         Text(mode.displayName).tag(Optional(mode))

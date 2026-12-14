@@ -1,7 +1,8 @@
 # Next increments
 
 - Add a test target to the .xcodeproj so `GameLogic.accumulate`, `summarize(totals:)`, `migrated`, `migratedPerMode`, `shouldRecord` and `resolveRound` can be unit-tested; `GameStatsStore` already accepts an injected `UserDefaults` for suite-based tests.
-- `GameStatsStore.lastSelectedMode` persists the last-picked mode across launches; consider also remembering the mode the Stats sheet's filter was last set to.
+- `GameStatsStore.lastSelectedMode` persists the last-picked mode across launches.
+- Done: the Stats sheet's filter now persists across launches too, via `@AppStorage("com.jojeco.SecondApp.statsFilter")` on `StatsView`.
 - `GameOverView` now takes 6 params; if a 7th shows up, consider bundling round-end info (score, highScore, isNewHighScore, comparison) into a single small struct instead of growing the parameter list further.
 - The Stats sheet's Recent Rounds now shows each round's vs-previous-best caption via `RoundRecord.previousBest`/`.comparison`. Rounds recorded before this field existed have `previousBest == nil` and show no caption — intended, not a bug.
 - Done: a new-best (or first-ever) round in the Stats rows now shows a small trophy icon next to the score instead of the long caption; `.tied`/`.short` captions are unchanged.
