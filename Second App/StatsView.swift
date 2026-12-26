@@ -12,8 +12,10 @@ struct StatsView: View {
     let summary: GameLogic.StatsSummary
     let modeSummaries: [GameMode: GameLogic.StatsSummary]
     let rounds: [RoundRecord]
+    let onClear: () -> Void
 
     @AppStorage("com.jojeco.SecondApp.statsFilter") private var filterID: String = ""
+    @State private var showingClearConfirmation = false
     @Environment(\.dismiss) private var dismiss
 
     private var filter: GameMode? { GameMode.mode(forID: filterID) }
@@ -95,6 +97,13 @@ struct StatsView: View {
                         }
                     }
                 }
+
+                Section {
+                    Button("Clear Stats", role: .destructive) {
+                        showingClearConfirmation = true
+                    }
+                    .disabled(summary == .zero)
+                }
             }
             .navigationTitle("Stats")
             .toolbar {
@@ -103,6 +112,12 @@ struct StatsView: View {
                         dismiss()
                     }
                 }
+            }
+            .alert("Clear all stats?", isPresented: $showingClearConfirmation) {
+                Button("Clear Stats", role: .destructive) { onClear() }
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text("This erases high scores and round history for every mode and ends any round in progress. This can't be undone.")
             }
         }
     }

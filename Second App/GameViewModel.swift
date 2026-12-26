@@ -104,13 +104,26 @@ final class GameViewModel: ObservableObject {
         let previousHighScore = store.highScore(for: mode)
         let round = RoundRecord(modeID: mode.rawValue, score: score, duration: mode.duration, date: Date(), previousBest: previousHighScore)
         let outcome = store.record(round: round, mode: mode)
-        highScore = store.highScore(for: mode)
         isNewHighScore = outcome.isNewHighScore
         scoreComparison = round.comparison
+        refreshStats()
+        gameActive = false
+    }
+
+    private func refreshStats() {
+        highScore = store.highScore(for: mode)
         summary = GameLogic.summarize(totals: store.archive.lifetime ?? .empty)
         modeSummaries = GameViewModel.computeModeSummaries(from: store)
         recentRounds = store.rounds(for: nil)
-        gameActive = false
+    }
+
+    /// `reset()` abandons any live round, as `select(mode:)` does, so its
+    /// timer can't record into the cleared history; it also dismisses a Game
+    /// Over screen that would show a stale comparison.
+    func clearStats() {
+        store.clear()
+        refreshStats()
+        reset()
     }
 
     func reset() {

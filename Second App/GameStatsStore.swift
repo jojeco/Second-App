@@ -100,6 +100,17 @@ final class GameStatsStore {
         return outcome
     }
 
+    /// Wipes every stat back to a fresh install. The legacy key must go too,
+    /// otherwise `init` migrates the old Classic score back in on next launch.
+    /// `lastModeKey` is kept because it is a UI preference, not a stat.
+    /// Doesn't call `persist()`: it returns silently on encode failure, which
+    /// would leave the old data on disk. Removing the keys is enough.
+    func clear() {
+        defaults.removeObject(forKey: GameStatsStore.archiveKey)
+        defaults.removeObject(forKey: GameLogic.highScoreKey)
+        archive = GameLogic.migratedPerMode(archive: GameLogic.migrated(archive: .empty, legacyHighScore: 0))
+    }
+
     private func persist() {
         guard let data = try? JSONEncoder().encode(archive) else { return }
         defaults.set(data, forKey: GameStatsStore.archiveKey)
